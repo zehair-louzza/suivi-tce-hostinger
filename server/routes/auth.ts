@@ -1182,7 +1182,7 @@ const AcceptInvitationSchema = z.object({
   token: z.string().min(20).max(200),
   name: z.string().trim().min(1, 'Votre nom est requis').max(100),
   password: z.string().min(1, 'Mot de passe requis').max(128, 'Mot de passe trop long'),
-  acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Vous devez accepter les conditions d’utilisation' }) }),
+  acceptTerms: z.literal(true, { message: 'Vous devez accepter les conditions d’utilisation' }),
 });
 
 authRouter.post(

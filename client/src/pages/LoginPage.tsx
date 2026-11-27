@@ -185,9 +185,7 @@ const registerCompanySchema = z
     password: z.string(),
     confirmPassword: z.string(),
     acceptTerms: z.literal(true, {
-      errorMap: () => ({
-        message: 'Vous devez accepter les CGU et la Politique RGPD pour initialiser votre espace',
-      }),
+      message: 'Vous devez accepter les CGU et la Politique RGPD pour initialiser votre espace',
     }),
   })
   .superRefine((data, ctx) => {

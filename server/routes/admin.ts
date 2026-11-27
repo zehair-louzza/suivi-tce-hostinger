@@ -1082,7 +1082,7 @@ const InvitationSchema = z.object({
   email: z.string().trim().toLowerCase().email('Adresse e-mail invalide').max(254),
   role: z.string().trim().min(1),
   technicienNom: z.string().trim().max(100).optional().nullable(),
-  permissions: z.record(z.boolean()).optional().nullable(),
+  permissions: z.record(z.string(), z.boolean()).optional().nullable(),
 });
 
 function hashInvitationToken(token: string): string {
